@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Unbounded", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --nav-height: 84px;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  background-color: #05050c;
+  color: #f2f2f9;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  position: relative;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) - 8px);
+}
+
+/* Hide native cursor only on precise-pointer desktops (custom cursor takes over) */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ---------------------------------- */
+/* Scrollbar                          */
+/* ---------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05050c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00c2ff, #9d4eff);
+  border-radius: 999px;
+  border: 2px solid #05050c;
+}
+
+::selection {
+  background: rgba(157, 78, 255, 0.35);
+  color: #fff;
+}
+
+/* ---------------------------------- */
+/* Focus visibility (accessibility)   */
+/* ---------------------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #00c2ff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------- */
+/* Reduced motion                     */
+/* ---------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Glass surfaces */
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] shadow-inner-glass;
+  }
+  .glass-strong {
+    @apply bg-white/[0.05] backdrop-blur-2xl border border-white/[0.1] shadow-inner-glass;
+  }
+  .glass-hover {
+    @apply transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.16];
+  }
+
+  /* Text gradients */
+  .text-neon-gradient {
+    @apply bg-gradient-neon bg-clip-text text-transparent;
+  }
+
+  /* Section eyebrow / mono label */
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.3em] uppercase text-neon-blue/80;
+  }
+
+  /* Grid backdrop */
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* Neon border ring using padding-box/border-box trick */
+  .neon-ring {
+    position: relative;
+  }
+  .neon-ring::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #00c2ff, #9d4eff);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .neon-ring:hover::before {
+    opacity: 1;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold text-sm text-white bg-gradient-neon shadow-glow-mixed transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-semibold text-sm text-ink glass glass-hover transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .chip {
+    @apply font-mono text-[11px] tracking-wide uppercase px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-ink-muted;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
